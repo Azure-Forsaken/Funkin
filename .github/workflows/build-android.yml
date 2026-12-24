@@ -43,9 +43,15 @@ jobs:
           haxelib run lime config ANDROID_NDK_ROOT "$ANDROID_HOME/ndk/27.2.12479018"
           haxelib run lime config JAVA_HOME "$JAVA_HOME"
 
-      - name: Enable x86_64 architecture in project.hxp
+      - name: Safely enable x86_64 architecture in project.hxp
         run: |
-          sed -i 's/Architecture.ARMV7/Architecture.ARMV7, Architecture.X86_64/g' project.hxp || true
+          python3 -c '
+          p = open("project.hxp").read()
+          if "Architecture.X86_64" not in p:
+              p = p.replace("[Architecture.ARMV7,", "[Architecture.ARMV7, Architecture.X86_64,")
+              p = p.replace("[Architecture.ARM64]", "[Architecture.ARM64, Architecture.X86_64]")
+              open("project.hxp", "w").write(p)
+          '
 
       - name: Build Android APK
         run: |
