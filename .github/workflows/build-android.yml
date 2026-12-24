@@ -33,9 +33,10 @@ jobs:
           mkdir -p ~/haxelib && haxelib setup ~/haxelib
           haxelib --global install hmm
           haxelib --global run hmm setup
+          HOST="github.com"
           ORG="FunkinCrew"
-          haxelib --global git haxelib "https://github.com{ORG}/haxelib.git"
-          haxelib --global git hmm "https://github.com{ORG}/hmm.git"
+          haxelib --global git haxelib "https://${HOST}/${ORG}/haxelib.git"
+          haxelib --global git hmm "https://${HOST}/${ORG}/hmm.git"
           hmm install
           haxelib run lime setup -y
           haxelib run lime config ANDROID_SDK "$ANDROID_HOME"
