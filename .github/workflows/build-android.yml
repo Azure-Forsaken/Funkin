@@ -12,6 +12,11 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ build-essential libvlc-dev libvlccore-dev
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -52,6 +57,13 @@ jobs:
               p = p.replace("[Architecture.ARM64]", "[Architecture.ARM64, Architecture.X86_64]")
               open("project.hxp", "w").write(p)
           '
+
+      - name: Rebuild Lime native tools and Android NDLLs
+        run: |
+          LIME_DIR=$(haxelib libpath lime)
+          git -C "$LIME_DIR" submodule update --init --recursive
+          lime rebuild tools
+          lime rebuild android -release
 
       - name: Build Android APK
         run: |
