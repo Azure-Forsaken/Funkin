@@ -58,8 +58,10 @@ jobs:
               open("project.hxp", "w").write(p)
           '
 
-      - name: Rebuild Lime native tools and Android NDLLs
+      - name: Rebuild hxcpp, Lime tools, and Android NDLLs
         run: |
+          HXCPP_DIR=$(haxelib libpath hxcpp)
+          (cd "$HXCPP_DIR/tools/hxcpp" && haxe compile.hxml)
           LIME_DIR=$(haxelib libpath lime)
           git -C "$LIME_DIR" submodule update --init --recursive
           lime rebuild tools
