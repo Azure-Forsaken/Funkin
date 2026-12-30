@@ -685,6 +685,9 @@ class Project extends HXProject
 
     if (isAndroid())
     {
+      // Native x86_64 libraries for Intel/AMD Chromebooks.
+      this.architectures.push(Architecture.X64);
+
       if (EXCLUDE_ARMV7.isEnabled(this))
       {
         this.excludeArchitectures.push(Architecture.ARMV7);
